@@ -45,7 +45,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    body, h1, h2, h3, p, ol, ul, figure, blockquote { margin: 0; }
+    body, h1, h2, h3, h4, p, ol, ul, figure, blockquote { margin: 0; }
 
     body {
       background:
@@ -99,20 +99,25 @@
       height: auto;
     }
 
-    /* Bauhaus marks: circle, square, triangle */
-    .marks { display: flex; gap: 0.5rem; align-items: center; }
-    .marks::before, .marks::after {
-      content: "";
-      width: 2rem;
-      border-block-start: 1px solid var(--rule);
+    /* Bauhaus navigation and section marks */
+    .marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    .marks a {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 0.375rem;
+      min-block-size: 3.5rem;
+      min-inline-size: 4.5rem;
+      padding: 0.5rem 0.25rem;
     }
-    .marks span { width: 0.625rem; height: 0.625rem; }
-    .marks .c { background: var(--steel-500); border-radius: 50%; }
-    .marks .s { background: var(--cyan-400); }
-    .marks .t { background: var(--ember-500); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .marks a:hover { background: var(--navy-800); }
+    .mark { inline-size: var(--mark-size, 1.375rem); block-size: var(--mark-size, 1.375rem); }
+    .mark-circle { background: var(--steel-500); border-radius: 50%; }
+    .mark-square { background: var(--cyan-400); }
+    .mark-triangle { background: var(--ember-500); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 
     /* ---------- Type ---------- */
-    .num, .meta {
+    .num, .meta, .marks {
       font-family: var(--font-mono);
       font-size: 0.8125rem;
       line-height: 1.4;
@@ -137,9 +142,9 @@
       color: var(--cyan-200);
     }
     h2 { font-size: clamp(1.5rem, 1.05rem + 2vw, 2.25rem); }
-    h2 em { font-style: normal; color: var(--cyan-400); }
+    h2 em, .work-part h3 em { font-style: normal; color: var(--cyan-400); }
 
-    h3 {
+    h3, h4 {
       font-stretch: 112%;
       font-weight: 750;
       font-size: 1.1875rem;
@@ -158,8 +163,33 @@
 
     /* ---------- Sections ---------- */
     section { padding-block: var(--space) 0; }
-    .section-head { display: grid; gap: 0.75rem; margin-bottom: 1.75rem; }
+    .section-head {
+      --mark-size: 1.25rem;
+      --mark-gap: 0.75rem;
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .section-head .num { padding-inline-start: calc(var(--mark-size) + var(--mark-gap)); }
+    .section-head h2 {
+      display: grid;
+      grid-template-columns: var(--mark-size) minmax(0, 1fr);
+      gap: var(--mark-gap);
+      scroll-margin-block-start: var(--gutter);
+    }
+    .section-head .mark { margin-block-start: 0.1em; }
     .stack > * + * { margin-top: 1rem; }
+
+    .work-part {
+      border-block-start: 1px solid var(--rule);
+      padding-block-start: var(--gutter);
+    }
+    .work-part + .work-part { margin-block-start: calc(var(--space) / 2); }
+    .work-part h3 {
+      font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+      margin-block: 0.375rem 1rem;
+      scroll-margin-block-start: var(--gutter);
+    }
 
     /* Services */
     .services { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
@@ -236,7 +266,7 @@
     /* Facts */
     .facts {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1px;
       background: var(--rule);
       border: 1px solid var(--rule);
@@ -257,9 +287,15 @@
       color: var(--navy-950);
       padding: clamp(1.5rem, 1rem + 3vw, 2.75rem);
     }
-    .cta h2, .cta .num { color: var(--navy-950); }
-    .cta h2 { margin-block: 0.75rem 1rem; }
-    .cta h2 em { color: #fff; }
+    .cta .num { color: var(--navy-950); }
+    .cta .tagline {
+      font-size: clamp(1.375rem, 1.15rem + 1vw, 1.75rem);
+      font-weight: 850;
+      font-stretch: 125%;
+      line-height: 1.15;
+      text-wrap: balance;
+      margin-block: 0.75rem 1rem;
+    }
     .cta p { max-width: 32rem; }
     .cta .button {
       display: inline-flex; align-items: center; gap: 0.75rem;
@@ -273,11 +309,10 @@
     .cta .button:hover { background: var(--navy-800); color: var(--cyan-200); }
     .cta :focus-visible { outline-color: var(--navy-950); }
 
-    footer {
+    footer { margin-top: var(--space); }
+    .footer-meta {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
       padding-block: 2.5rem 3rem;
-      margin-top: var(--space);
-      border-top: 1px solid var(--rule);
     }
   </style>
 </head>
@@ -285,76 +320,84 @@
   <a class="skip" href="#main">Przejdź do treści</a>
 
   <div class="page">
-    <main id="main">
-      <header class="masthead">
-        <img src="images/kuznai-logo.svg"
-             width="837" height="732"
-             fetchpriority="high"
-             alt="Dłoń z płynnego materiału trzyma młot nad kowadłem, wokół lecą iskry">
-        <h1>KuźnAI</h1>
-        <div class="marks" aria-hidden="true">
-          <span class="c"></span><span class="s"></span><span class="t"></span>
-        </div>
-        <p class="lede">Trzech doświadczonych inżynierów. Pomagamy zespołom budować produkty oparte na AI, które działają także wtedy, gdy demo się kończy.</p>
-      </header>
+    <header class="masthead">
+      <img src="images/kuznai-logo.svg"
+           width="837" height="732"
+           fetchpriority="high"
+           alt="Dłoń z płynnego materiału trzyma młot nad kowadłem, wokół lecą iskry">
+      <h1>KuźnAI</h1>
+      <nav class="marks" aria-label="Sekcje strony">
+        <a href="#work-title"><span class="mark mark-circle" aria-hidden="true"></span>Kuźnia</a>
+        <a href="#projects-title"><span class="mark mark-square" aria-hidden="true"></span>Projekty</a>
+        <a href="#about-title"><span class="mark mark-triangle" aria-hidden="true"></span>Kim jesteśmy</a>
+      </nav>
+      <p class="lede">Trzech doświadczonych inżynierów. Pomagamy zespołom budować produkty oparte na AI, które działają także wtedy, gdy demo się kończy.</p>
+    </header>
 
-      <section aria-labelledby="idea-title">
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="work-title">
         <div class="section-head">
-          <p class="num">[01] Idea</p>
-          <h2 id="idea-title">Model to surowiec, <em>nie produkt</em></h2>
+          <p class="num">[01] Kuźnia</p>
+          <h2 id="work-title" tabindex="-1">
+            <span class="mark mark-circle" aria-hidden="true"></span>
+            <span>Kuźnia <em>produktów AI</em></span>
+          </h2>
         </div>
-        <div class="stack">
-          <p>W kuźni metal jest jednocześnie materiałem i narzędziem: młot powstał z tego samego żelaza, które kształtuje. Z modelami językowymi jest podobnie. Ten sam model, który generuje odpowiedzi, może je oceniać, porządkować dane i budować kolejne części systemu.</p>
-          <p class="muted">Sam model nie wystarcza. Trzeba go rozgrzać kontekstem, ukształtować architekturą i zahartować testami. Tym się zajmujemy.</p>
+        <div class="work-part">
+          <p class="meta">Idea</p>
+          <h3 id="idea-title">Model to surowiec, <em>nie produkt</em></h3>
+          <div class="stack">
+            <p>W kuźni metal jest jednocześnie materiałem i narzędziem: młot powstał z tego samego żelaza, które kształtuje. Z modelami językowymi jest podobnie. Ten sam model, który generuje odpowiedzi, może je oceniać, porządkować dane i budować kolejne części systemu.</p>
+            <p class="muted">Sam model nie wystarcza. Trzeba go rozgrzać kontekstem, ukształtować architekturą i zahartować testami. Tym się zajmujemy.</p>
+          </div>
         </div>
-      </section>
 
-      <section aria-labelledby="services-title">
-        <div class="section-head">
-          <p class="num">[02] Co robimy</p>
-          <h2 id="services-title">Cztery rodzaje roboty</h2>
+        <div class="work-part">
+          <p class="meta">Co robimy</p>
+          <h3 id="services-title">Cztery rodzaje roboty</h3>
+          <ul class="services">
+            <li>
+              <span class="shape" aria-hidden="true"></span>
+              <h4>Aplikacje LLM i RAG</h4>
+              <p>Asystenci, wyszukiwanie w wiedzy firmowej i przetwarzanie dokumentów, oparte na danych, które firma naprawdę ma.</p>
+            </li>
+            <li>
+              <span class="shape" aria-hidden="true"></span>
+              <h4>Agenci i automatyzacja</h4>
+              <p>Agenci korzystający z narzędzi, integracje z istniejącymi systemami i automatyzacja procesów, które dziś zjadają ludziom godziny.</p>
+            </li>
+            <li>
+              <span class="shape" aria-hidden="true"></span>
+              <h4>Ewaluacja i niezawodność</h4>
+              <p>Mierzalna jakość zamiast wrażeń: zestawy testowe, ewaluacje, zabezpieczenia oraz kontrola kosztów i opóźnień.</p>
+            </li>
+            <li>
+              <span class="shape" aria-hidden="true"></span>
+              <h4>Audyty i szkolenia zespołów</h4>
+              <p>Przegląd istniejących produktów AI, warsztaty i mentoring, po których zespół rozwija system samodzielnie.</p>
+            </li>
+          </ul>
         </div>
-        <ul class="services">
-          <li>
-            <span class="shape" aria-hidden="true"></span>
-            <h3>Aplikacje LLM i RAG</h3>
-            <p>Asystenci, wyszukiwanie w wiedzy firmowej i przetwarzanie dokumentów, oparte na danych, które firma naprawdę ma.</p>
-          </li>
-          <li>
-            <span class="shape" aria-hidden="true"></span>
-            <h3>Agenci i automatyzacja</h3>
-            <p>Agenci korzystający z narzędzi, integracje z istniejącymi systemami i automatyzacja procesów, które dziś zjadają ludziom godziny.</p>
-          </li>
-          <li>
-            <span class="shape" aria-hidden="true"></span>
-            <h3>Ewaluacja i niezawodność</h3>
-            <p>Mierzalna jakość zamiast wrażeń: zestawy testowe, ewaluacje, zabezpieczenia oraz kontrola kosztów i opóźnień.</p>
-          </li>
-          <li>
-            <span class="shape" aria-hidden="true"></span>
-            <h3>Audyty i szkolenia zespołów</h3>
-            <p>Przegląd istniejących produktów AI, warsztaty i mentoring, po których zespół rozwija system samodzielnie.</p>
-          </li>
-        </ul>
-      </section>
 
-      <section aria-labelledby="process-title">
-        <div class="section-head">
-          <p class="num">[03] Jak pracujemy</p>
-          <h2 id="process-title">Od surowca <em>do narzędzia</em></h2>
+        <div class="work-part">
+          <p class="meta">Jak pracujemy</p>
+          <h3 id="process-title">Od surowca <em>do narzędzia</em></h3>
+          <ol class="process">
+            <li><h4>Rozgrzanie</h4><p>Poznajemy problem, dane i ograniczenia. Ustalamy, co znaczy „działa” i jak to zmierzymy.</p></li>
+            <li><h4>Kucie</h4><p>Szybki prototyp na prawdziwych danych. Krótkie iteracje, decyzje oparte na wynikach.</p></li>
+            <li><h4>Hartowanie</h4><p>Ewaluacje, przypadki brzegowe, zabezpieczenia i monitoring. Tu demo staje się produktem.</p></li>
+            <li><h4>Przekazanie</h4><p>Dokumentacja, testy i wiedza zostają w zespole. Narzędzie ma służyć bez nas.</p></li>
+          </ol>
         </div>
-        <ol class="process">
-          <li><h3>Rozgrzanie</h3><p>Poznajemy problem, dane i ograniczenia. Ustalamy, co znaczy „działa” i jak to zmierzymy.</p></li>
-          <li><h3>Kucie</h3><p>Szybki prototyp na prawdziwych danych. Krótkie iteracje, decyzje oparte na wynikach.</p></li>
-          <li><h3>Hartowanie</h3><p>Ewaluacje, przypadki brzegowe, zabezpieczenia i monitoring. Tu demo staje się produktem.</p></li>
-          <li><h3>Przekazanie</h3><p>Dokumentacja, testy i wiedza zostają w zespole. Narzędzie ma służyć bez nas.</p></li>
-        </ol>
       </section>
 
       <section aria-labelledby="projects-title">
         <div class="section-head">
-          <p class="num">[04] Projekty</p>
-          <h2 id="projects-title">Z naszego <em>kowadła</em></h2>
+          <p class="num">[02] Projekty</p>
+          <h2 id="projects-title" tabindex="-1">
+            <span class="mark mark-square" aria-hidden="true"></span>
+            <span>Z naszego <em>kowadła</em></span>
+          </h2>
         </div>
         <!-- PRZYKŁAD: nazwy, opisy i linki do podmiany na prawdziwe projekty -->
         <ul class="projects">
@@ -391,8 +434,11 @@
 
       <section aria-labelledby="about-title">
         <div class="section-head">
-          <p class="num">[05] Kim jesteśmy</p>
-          <h2 id="about-title">Trzech kowali, <em>jedna kuźnia</em></h2>
+          <p class="num">[03] Kim jesteśmy</p>
+          <h2 id="about-title" tabindex="-1">
+            <span class="mark mark-triangle" aria-hidden="true"></span>
+            <span>Trzech kowali, <em>jedna kuźnia</em></span>
+          </h2>
         </div>
         <div class="stack">
           <p>Jesteśmy inżynierami oprogramowania z wieloletnim doświadczeniem w budowaniu systemów produkcyjnych: od backendu i danych po infrastrukturę. AI traktujemy jak każdą inną technologię: z ciekawością, ale bez magii.</p>
@@ -405,20 +451,19 @@
           <div><strong>0</strong><span class="meta">pośredników</span></div>
         </div>
       </section>
-
-      <section aria-labelledby="contact-title">
-        <div class="cta">
-          <p class="num">[06] Kontakt</p>
-          <h2 id="contact-title">Jest materiał? <em>Wykujmy z niego narzędzie.</em></h2>
-          <p>Chętnie porozmawiamy o nowym pomyśle albo projekcie, który utknął na etapie dema. Kontakt prowadzimy przez naszą organizację na GitHubie.</p>
-          <a class="button" href="https://github.com/KuzniAI">github.com/KuzniAI <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
     </main>
 
     <footer>
-      <span class="meta">© 2026 KuźnAI</span>
-      <span class="meta"><a href="https://github.com/KuzniAI">GitHub</a></span>
+      <div class="cta">
+        <p class="num" id="contact-title">Kontakt</p>
+        <p class="tagline">Jest materiał? Wykujmy z niego narzędzie.</p>
+        <p>Chętnie porozmawiamy o nowym pomyśle albo projekcie, który utknął na etapie dema. Kontakt prowadzimy przez naszą organizację na GitHubie.</p>
+        <a class="button" href="https://github.com/KuzniAI">github.com/KuzniAI <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-meta">
+        <span class="meta">© 2026 KuźnAI</span>
+        <span class="meta"><a href="https://github.com/KuzniAI">GitHub</a></span>
+      </div>
     </footer>
   </div>
 </body>
