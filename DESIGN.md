@@ -25,9 +25,9 @@ Picked over two alternatives: "Blueprint" (grid paper, line work) and "Workshop 
 ## Logo
 
 - Top center, in the masthead, `min(20rem, 78vw)` wide.
-- The JPG has its own navy background. It is **blended into the page**: the page background is the logo's navy, and only the outer edges of the square are faded with a linear mask (about 9% horizontally, 5–7% vertically).
-- **The wordmark at the bottom of the logo must never be faded.** A radial fade was tried and rejected because it ate the "KuźnAI" letters.
-- Served as WebP with a JPG fallback, 512 and 1024 sizes, with `fetchpriority="high"` because it is the largest element on the first screen.
+- The transparent SVG is tightly cropped to the forge illustration. It keeps the glow and impact sparks. Small scattered specks are omitted.
+- The masthead renders “KuźnAI” as a mixed-case cyan HTML H1 below the illustration. The hero tagline is an H2.
+- The masthead loads the SVG with `fetchpriority="high"` and explicit dimensions that match its aspect ratio.
 
 ## Color
 
@@ -51,7 +51,7 @@ Sampled from the logo, plus one added warm color. All are defined as tokens in `
 
 ## Typography
 
-- **Archivo** (variable, width axis) for everything readable. Headings use **Archivo Expanded** (`font-stretch: 125%`), weight 850, uppercase, tight line height. It is the closest match to the heavy geometric wordmark in the logo.
+- **Archivo** (variable, width axis) for everything readable. Headings use **Archivo Expanded** (`font-stretch: 125%`), weight 850 and tight line height. The KuźnAI H1 uses the brand’s mixed case. Section headings are uppercase.
 - **IBM Plex Mono** for the "nerdy" layer only: section numbers like `[01]`, tags, project metadata, link rows and buttons. It is never used for body paragraphs.
 - Both fonts cover Polish characters (ą ę ł ń ó ś ź ż). Any new font must too.
 - Fluid sizes use `clamp()` with rem limits; the maximum stays within 2.5× the minimum so browser zoom keeps working. `font-size-adjust: from-font` limits the layout jump when the web fonts load.

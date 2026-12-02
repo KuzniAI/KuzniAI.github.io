@@ -84,23 +84,16 @@
     }
     .skip:focus { top: 1rem; }
 
-    /* ---------- Header: logo blended into the page ---------- */
+    /* ---------- Header ---------- */
     .masthead {
       display: grid;
       justify-items: center;
       padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0;
     }
-    .masthead picture { display: block; width: min(20rem, 78vw); }
     .masthead img {
-      display: block; width: 100%; height: auto;
-      /* Fade only the square's outer edges so it melts into the page;
-         the wordmark (bottom ~10%) must stay fully opaque. */
-      --fade-x: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-      --fade-y: linear-gradient(180deg, transparent, #000 7%, #000 95%, transparent);
-      -webkit-mask-image: var(--fade-x), var(--fade-y);
-      -webkit-mask-composite: source-in;
-              mask-image: var(--fade-x), var(--fade-y);
-              mask-composite: intersect;
+      display: block;
+      width: min(20rem, 78vw);
+      height: auto;
     }
 
     /* Bauhaus marks: circle, square, triangle */
@@ -130,7 +123,11 @@
       color: #fff;
       font-size-adjust: cap-height from-font;
     }
-    h1 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4rem); }
+    .masthead h1 {
+      font-size: clamp(2rem, 1.25rem + 4vw, 3.5rem);
+      text-transform: none;
+      color: var(--cyan-200);
+    }
     h2 { font-size: clamp(1.5rem, 1.05rem + 2vw, 2.25rem); }
     h1 em, h2 em { font-style: normal; color: var(--cyan-400); }
 
@@ -153,6 +150,7 @@
 
     .hero { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); text-align: center; }
     .hero .stack { display: grid; justify-items: center; }
+    .hero h2 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4rem); }
     .hero .lede { max-width: 34rem; }
 
     /* Services */
@@ -280,15 +278,11 @@
 
   <div class="page">
     <header class="masthead">
-      <picture>
-        <source type="image/webp" srcset="images/kuznai-logo-512.webp 512w, images/kuznai-logo-1024.webp 1024w" sizes="(max-width: 26rem) 78vw, 20rem">
-        <img src="images/kuznai-logo-512.jpg"
-             srcset="images/kuznai-logo-512.jpg 512w, images/kuznai-logo-1024.jpg 1024w"
-             sizes="(max-width: 26rem) 78vw, 20rem"
-             width="1024" height="1024"
-             fetchpriority="high"
-             alt="KuźnAI: dłoń z płynnego materiału trzyma młot nad kowadłem, wokół lecą iskry">
-      </picture>
+      <img src="images/kuznai-logo.svg"
+           width="837" height="732"
+           fetchpriority="high"
+           alt="Dłoń z płynnego materiału trzyma młot nad kowadłem, wokół lecą iskry">
+      <h1>KuźnAI</h1>
     </header>
 
     <main id="main">
@@ -296,7 +290,7 @@
         <div class="stack">
           <div class="marks" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i></div>
           <p class="eyebrow num">kuźnia · ai · rzemiosło</p>
-          <h1 id="hero-title">Materiał <em>jest</em> narzędziem</h1>
+          <h2 id="hero-title">Materiał <em>jest</em> narzędziem</h2>
           <p class="lede">Trzech doświadczonych inżynierów. Pomagamy zespołom budować produkty oparte na AI, które działają także wtedy, gdy demo się kończy.</p>
         </div>
       </section>
