@@ -24,10 +24,10 @@ Picked over two alternatives: "Blueprint" (grid paper, line work) and "Workshop 
 
 ## Logo
 
-- Top center, in the masthead, `min(20rem, 78vw)` wide.
-- The JPG has its own navy background. It is **blended into the page**: the page background is the logo's navy, and only the outer edges of the square are faded with a linear mask (about 9% horizontally, 5–7% vertically).
-- **The wordmark at the bottom of the logo must never be faded.** A radial fade was tried and rejected because it ate the "KuźnAI" letters.
-- Served as WebP with a JPG fallback, 512 and 1024 sizes, with `fetchpriority="high"` because it is the largest element on the first screen.
+- Top center, in the masthead, up to `20rem` wide and capped by `78vw` and the content column.
+- The transparent SVG is tightly cropped to the forge illustration. It keeps the glow and impact sparks. Small scattered specks are omitted.
+- The masthead groups the illustration, “KuźnAI” as the largest heading, and the centered opening paragraph. Between the H1 and paragraph, the Bauhaus circle, square and triangle link to Kuźnia, Projekty and Kim jesteśmy. Each shape and its visible label share a tap target of at least `4.5rem × 3.5rem`. The row can wrap on narrow screens.
+- The masthead loads the SVG with `fetchpriority="high"` and explicit dimensions that match its aspect ratio.
 
 ## Color
 
@@ -51,21 +51,22 @@ Sampled from the logo, plus one added warm color. All are defined as tokens in `
 
 ## Typography
 
-- **Archivo** (variable, width axis) for everything readable. Headings use **Archivo Expanded** (`font-stretch: 125%`), weight 850, uppercase, tight line height. It is the closest match to the heavy geometric wordmark in the logo.
+- **Archivo** (variable, width axis) for everything readable. Headings use **Archivo Expanded** (`font-stretch: 125%`), weight 850 and tight line height. The KuźnAI H1 uses the brand’s mixed case. Section headings are uppercase.
 - **IBM Plex Mono** for the "nerdy" layer only: section numbers like `[01]`, tags, project metadata, link rows and buttons. It is never used for body paragraphs.
 - Both fonts cover Polish characters (ą ę ł ń ó ś ź ż). Any new font must too.
 - Fluid sizes use `clamp()` with rem limits; the maximum stays within 2.5× the minimum so browser zoom keeps working. `font-size-adjust: from-font` limits the layout jump when the web fonts load.
-- Inside headings, `<em>` is not italic; it switches the words to cyan (white in the contact block).
+- Inside headings, `<em>` is not italic; it switches the words to cyan.
 
 ## Components
 
-- **Section head:** a mono ember label `[0n] Name`, then an uppercase H2 whose second part is highlighted in `<em>`.
+- **Section head:** a mono ember label `[0n] Name`, then an uppercase H2 with the matching masthead shape and an emphasized phrase in cyan. The three headings are the targets of the masthead links.
+- **Kuźnia:** Idea, Co robimy and Jak pracujemy sit under one H2. Each part uses a mono label, a smaller H3 and a thin rule. Service names and process stages use H4.
 - **Services:** a list with ruled lines between items and a Bauhaus shape (square, circle, triangle, outlined square) as each item's marker.
 - **Process:** numbered navy boxes with a steel left bar; the last step's bar is ember.
 - **Projects:** a top rule cycling steel/cyan/ember; a mono meta line (`P-0n · type · tech`); a name in expanded type; a description; mono links with ↗.
 - **Testimonial:** a box with a 2px cyan border, a solid ember square in the top-right corner, a large semibold quote and a mono attribution.
 - **Facts:** a strip of 3 equal cells separated by 1px rule lines.
-- **Contact block:** a solid ember block with navy text and a navy mono button.
+- **Contact block:** a solid ember block in the footer with navy text, a tagline and a navy mono button.
 - **Focus:** a 3px ember outline (navy inside the ember block). Keep the skip link.
 
 ## Content
@@ -74,11 +75,11 @@ Sampled from the logo, plus one added warm color. All are defined as tokens in `
 - **Impersonal / "my" voice.** Describe what we do ("Budujemy…", "Pomagamy zespołom…"). **Never address the reader** as "Ty" or "Państwo", and avoid imperatives aimed at them.
 - **Collective identity:** no individual names, photos or personal profiles. Use "trzech inżynierów" / "trzech kowali".
 - **Contact goes only through the GitHub organization** (https://github.com/KuzniAI) for now; there is no email or booking link yet.
-- Section order: Idea → Co robimy → Jak pracujemy → Projekty → testimonial → Kim jesteśmy → Kontakt.
+- Section order: Kuźnia (Idea → Co robimy → Jak pracujemy) → Projekty → testimonial → Kim jesteśmy. Kontakt is in the footer.
 
 ## Open / deferred
 
-- **Copywriting is deferred.** All copy is a draft, including the headline "Materiał jest narzędziem". A dedicated copywriting pass will come later.
+- **Copywriting is deferred.** The current copy is a draft. A dedicated copywriting pass will come later.
 - **Placeholders** (marked with `<!-- PRZYKŁAD -->` in the HTML): the testimonial, the facts numbers (e.g. "40+ lat"), and the projects (Kowadło, Miech, Obcęgi: names, descriptions and links).
 - Facts strip: deciding between real numbers and removing it is deferred.
 - Not decided yet: a link-preview (OG) image, an FAQ section, an English version.
