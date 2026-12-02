@@ -7,7 +7,7 @@
   <meta name="description" content="Trzech doświadczonych inżynierów. Projektujemy, budujemy i hartujemy produkty oparte na AI: aplikacje LLM, agentów, ewaluacje i audyty.">
   <meta name="theme-color" content="#031738">
   <meta property="og:title" content="KuźnAI">
-  <meta property="og:description" content="Materiał jest narzędziem. Budujemy produkty AI, które działają poza demem.">
+  <meta property="og:description" content="Budujemy produkty AI, które działają poza demem.">
   <meta property="og:image" content="images/kuznai-logo-1024.jpg">
   <link rel="icon" href="images/kuznai-logo-512.webp" type="image/webp">
 
@@ -87,24 +87,32 @@
     /* ---------- Header ---------- */
     .masthead {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       justify-items: center;
+      gap: 1rem;
+      text-align: center;
       padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0;
     }
     .masthead img {
       display: block;
-      width: min(20rem, 78vw);
+      width: min(20rem, 78vw, 100%);
       height: auto;
     }
 
     /* Bauhaus marks: circle, square, triangle */
-    .marks { display: flex; gap: 0.5rem; align-items: end; }
-    .marks i { display: block; width: 0.875rem; height: 0.875rem; }
+    .marks { display: flex; gap: 0.5rem; align-items: center; }
+    .marks::before, .marks::after {
+      content: "";
+      width: 2rem;
+      border-block-start: 1px solid var(--rule);
+    }
+    .marks span { width: 0.625rem; height: 0.625rem; }
     .marks .c { background: var(--steel-500); border-radius: 50%; }
     .marks .s { background: var(--cyan-400); }
     .marks .t { background: var(--ember-500); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 
     /* ---------- Type ---------- */
-    .eyebrow, .num, .meta {
+    .num, .meta {
       font-family: var(--font-mono);
       font-size: 0.8125rem;
       line-height: 1.4;
@@ -124,12 +132,12 @@
       font-size-adjust: cap-height from-font;
     }
     .masthead h1 {
-      font-size: clamp(2rem, 1.25rem + 4vw, 3.5rem);
+      font-size: clamp(3rem, 1.75rem + 6vw, 4.75rem);
       text-transform: none;
       color: var(--cyan-200);
     }
     h2 { font-size: clamp(1.5rem, 1.05rem + 2vw, 2.25rem); }
-    h1 em, h2 em { font-style: normal; color: var(--cyan-400); }
+    h2 em { font-style: normal; color: var(--cyan-400); }
 
     h3 {
       font-stretch: 112%;
@@ -140,18 +148,18 @@
     }
 
     p { text-wrap: pretty; }
-    .lede { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); line-height: 1.5; color: var(--ink); }
+    .lede {
+      max-width: 30rem;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
     .muted { color: var(--ink-muted); }
 
     /* ---------- Sections ---------- */
     section { padding-block: var(--space) 0; }
     .section-head { display: grid; gap: 0.75rem; margin-bottom: 1.75rem; }
     .stack > * + * { margin-top: 1rem; }
-
-    .hero { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); text-align: center; }
-    .hero .stack { display: grid; justify-items: center; }
-    .hero h2 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4rem); }
-    .hero .lede { max-width: 34rem; }
 
     /* Services */
     .services { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
@@ -277,23 +285,18 @@
   <a class="skip" href="#main">Przejdź do treści</a>
 
   <div class="page">
-    <header class="masthead">
-      <img src="images/kuznai-logo.svg"
-           width="837" height="732"
-           fetchpriority="high"
-           alt="Dłoń z płynnego materiału trzyma młot nad kowadłem, wokół lecą iskry">
-      <h1>KuźnAI</h1>
-    </header>
-
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="stack">
-          <div class="marks" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i></div>
-          <p class="eyebrow num">kuźnia · ai · rzemiosło</p>
-          <h2 id="hero-title">Materiał <em>jest</em> narzędziem</h2>
-          <p class="lede">Trzech doświadczonych inżynierów. Pomagamy zespołom budować produkty oparte na AI, które działają także wtedy, gdy demo się kończy.</p>
+      <header class="masthead">
+        <img src="images/kuznai-logo.svg"
+             width="837" height="732"
+             fetchpriority="high"
+             alt="Dłoń z płynnego materiału trzyma młot nad kowadłem, wokół lecą iskry">
+        <h1>KuźnAI</h1>
+        <div class="marks" aria-hidden="true">
+          <span class="c"></span><span class="s"></span><span class="t"></span>
         </div>
-      </section>
+        <p class="lede">Trzech doświadczonych inżynierów. Pomagamy zespołom budować produkty oparte na AI, które działają także wtedy, gdy demo się kończy.</p>
+      </header>
 
       <section aria-labelledby="idea-title">
         <div class="section-head">

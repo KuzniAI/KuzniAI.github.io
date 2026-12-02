@@ -24,9 +24,9 @@ Picked over two alternatives: "Blueprint" (grid paper, line work) and "Workshop 
 
 ## Logo
 
-- Top center, in the masthead, `min(20rem, 78vw)` wide.
+- Top center, in the masthead, up to `20rem` wide and capped by `78vw` and the content column.
 - The transparent SVG is tightly cropped to the forge illustration. It keeps the glow and impact sparks. Small scattered specks are omitted.
-- The masthead renders “KuźnAI” as a mixed-case cyan HTML H1 below the illustration. The hero tagline is an H2.
+- The masthead groups the illustration, “KuźnAI” as the largest heading, and the centered opening paragraph. The Bauhaus circle, square and triangle form a divider between the H1 and paragraph.
 - The masthead loads the SVG with `fetchpriority="high"` and explicit dimensions that match its aspect ratio.
 
 ## Color
@@ -78,7 +78,7 @@ Sampled from the logo, plus one added warm color. All are defined as tokens in `
 
 ## Open / deferred
 
-- **Copywriting is deferred.** All copy is a draft, including the headline "Materiał jest narzędziem". A dedicated copywriting pass will come later.
+- **Copywriting is deferred.** The current copy is a draft. A dedicated copywriting pass will come later.
 - **Placeholders** (marked with `<!-- PRZYKŁAD -->` in the HTML): the testimonial, the facts numbers (e.g. "40+ lat"), and the projects (Kowadło, Miech, Obcęgi: names, descriptions and links).
 - Facts strip: deciding between real numbers and removing it is deferred.
 - Not decided yet: a link-preview (OG) image, an FAQ section, an English version.
